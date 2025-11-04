@@ -364,6 +364,7 @@ void EngineMixer::process(const std::size_t bufferSize) {
     static bool haveSetName = false;
     if (!haveSetName) {
         QThread::currentThread()->setObjectName("Engine");
+        pthread_setname_np(pthread_self(), "Engine");
         haveSetName = true;
     }
     // Trace t("EngineMixer::process");
