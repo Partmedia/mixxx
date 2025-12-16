@@ -94,7 +94,7 @@ class Waveform {
     // We do not lock the mutex since m_audioVisualRatio is not changed after
     // the constructor runs.
     double getAudioVisualRatio() const {
-        return m_audioVisualRatio;
+        return fmax(m_audioVisualRatio, 1000);
     }
 
     // Atomically lookup the completion of the waveform. Represents the number
