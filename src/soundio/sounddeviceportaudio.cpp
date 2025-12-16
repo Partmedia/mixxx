@@ -966,7 +966,14 @@ int SoundDevicePortAudio::callbackProcessClkRef(
     //qDebug() << "SoundDevicePortAudio::callbackProcess:" << m_deviceId;
 
     if (!m_bSetThreadPriority) {
-#ifdef __LINUX__
+#if 1
+        struct sched_param params;
+        params.sched_priority = sched_get_priority_min(SCHED_FIFO);
+        if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &params) != 0) {
+            perror("failed to set SCHED_FIFO");
+            qWarning() << "Failed to set SCHED_FIFO";
+        }
+
         // Verify if we are a thread with "real-time" policy.
         // The audio thread on Linux should be set to SCHED_FIFO with a priority
         // that's somewhere between 60 and 90 depending on the allowed priority
