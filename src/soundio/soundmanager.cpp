@@ -464,9 +464,6 @@ void SoundManager::queryDevicesPortaudio() {
 }
 
 void SoundManager::queryDevicesMixxx() {
-    auto currentDevice = SoundDevicePointer(new SoundDeviceNetwork(
-            m_pConfig, this, m_pNetworkStream));
-    m_devices.append(currentDevice);
 }
 
 SoundDeviceStatus SoundManager::setupDevices() {
