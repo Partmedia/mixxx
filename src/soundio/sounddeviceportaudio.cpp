@@ -367,7 +367,12 @@ SoundDeviceStatus SoundDevicePortAudio::open(bool isClkRefDevice, int syncBuffer
             pInputParams,
             pOutputParams,
             m_sampleRate.toDouble(),
-            framesPerBuffer,
+            // With OSS, the internal buffer size is set by suggestedLatency.
+            // Using paFramesPerBufferUnspecified allows PortAudio to determine
+            // the most appropriate fragment size. Depending on the number of
+            // fragments chosen, the callbacks may operate on less than
+            // framesPerBuffer each call.
+            (m_deviceTypeId == paOSS) ? paFramesPerBufferUnspecified : framesPerBuffer,
             paClipOff, // Stream flags
             pCallback,
             (void*)this); // pointer passed to the callback function
