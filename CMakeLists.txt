@@ -902,7 +902,6 @@ elseif(GNU_GCC OR LLVM_CLANG)
       # See https://doc.qt.io/qt-6/wasm.html#asyncify
       add_compile_options(-Os)
     else()
-      add_compile_options(-O3)
     endif()
     # set -fomit-frame-pointer when we don't profile and are not using
     # Clang sanitizers.
